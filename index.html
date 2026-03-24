@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصري | Learn Egyptian Arabic</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@700;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5E6C8;
+    --gold: #C9922A;
+    --deep: #1A0F00;
+    --rust: #B84A2E;
+    --nile: #1B5E7A;
+    --cream: #FDF6E7;
+    --ink: #2C1810;
+    --accent: #E8B84B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 20% 80%, rgba(201,146,42,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(27,94,122,0.1) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9922A' fill-opacity='0.03'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    padding: 2rem 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,146,42,0.2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(201,146,42,0.4);
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .logo-sub {
+    font-size: 0.65rem;
+    color: rgba(245,230,200,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* LANGUAGE SELECTOR */
+  .lang-bar {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1.25rem 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgba(201,146,42,0.1);
+  }
+
+  .lang-bar::-webkit-scrollbar { display: none; }
+
+  .lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgba(201,146,42,0.25);
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(245,230,200,0.7);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    transition: all 0.25s;
+  }
+
+  .lang-btn:hover {
+    border-color: var(--gold);
+    color: var(--cream);
+    background: rgba(201,146,42,0.08);
+  }
+
+  .lang-btn.active {
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    border-color: transparent;
+    color: var(--deep);
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(201,146,42,0.35);
+  }
+
+  .flag { font-size: 1.1rem; }
+
+  /* HERO */
+  .hero {
+    padding: 2.5rem 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    background: rgba(201,146,42,0.12);
+    border: 1px solid rgba(201,146,42,0.3);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--rust));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    color: rgba(245,230,200,0.55);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  /* CATEGORY TABS */
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0 2rem 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(201,146,42,0.2);
+    background: transparent;
+    color: rgba(245,230,200,0.6);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    background: rgba(201,146,42,0.15);
+    border-color: var(--gold);
+    color: var(--accent);
+  }
+
+  /* CARDS GRID */
+  .cards-section {
+    padding: 0 1.25rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,146,42,0.6);
+    padding: 0 0.75rem 1rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 600px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (min-width: 900px) {
+    .cards-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .card {
+    background: rgba(245,230,200,0.04);
+    border: 1px solid rgba(201,146,42,0.15);
+    border-radius: 16px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,146,42,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(201,146,42,0.45);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,146,42,0.2);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-emoji {
+    font-size: 2.2rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .card-arabic {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+    direction: rtl;
+  }
+
+  .card-transliteration {
+    font-size: 0.72rem;
+    color: rgba(245,230,200,0.45);
+    font-style: italic;
+    margin-bottom: 0.4rem;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .card-translation {
+    font-size: 0.88rem;
+    color: rgba(245,230,200,0.8);
+    direction: ltr;
+    text-align: left;
+  }
+
+  .card-play {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 28px; height: 28px;
+    background: rgba(201,146,42,0.15);
+    border: 1px solid rgba(201,146,42,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    color: var(--gold);
+    transition: all 0.2s;
+    opacity: 0;
+  }
+
+  .card:hover .card-play {
+    opacity: 1;
+    background: var(--gold);
+    color: var(--deep);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: linear-gradient(145deg, #1F1200, #0D0800);
+    border: 1px solid rgba(201,146,42,0.35);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+  }
+
+  .modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    width: 36px; height: 36px;
+    background: rgba(245,230,200,0.07);
+    border: 1px solid rgba(245,230,200,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: rgba(245,230,200,0.6);
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(184,74,46,0.3); color: var(--cream); }
+
+  .modal-emoji {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-arabic {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent);
+    direction: rtl;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .modal-roman {
+    text-align: center;
+    font-size: 0.95rem;
+    color: rgba(245,230,200,0.45);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    direction: ltr;
+  }
+
+  .modal-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,146,42,0.3), transparent);
+    margin: 1.25rem 0;
+  }
+
+  .modal-translation {
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--cream);
+    direction: ltr;
+    margin-bottom: 0.6rem;
+  }
+
+  .modal-example-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(201,146,42,0.5);
+    margin-bottom: 0.6rem;
+    text-align: center;
+  }
+
+  .modal-example {
+    background: rgba(201,146,42,0.07);
+    border: 1px solid rgba(201,146,42,0.18);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: right;
+    direction: rtl;
+  }
+
+  .modal-example-ar {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-example-tr {
+    font-size: 0.78rem;
+    color: rgba(245,230,200,0.45);
+    direction: ltr;
+    text-align: left;
+  }
+
+  .modal-play-btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    border: none;
+    border-radius: 14px;
+    color: var(--deep);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(201,146,42,0.35);
+  }
+
+  .modal-play-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,146,42,0.5);
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    margin: 0 1.25rem 1.5rem;
+    background: rgba(245,230,200,0.04);
+    border: 1px solid rgba(201,146,42,0.15);
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .progress-title {
+    font-size: 0.8rem;
+    color: rgba(245,230,200,0.6);
+  }
+
+  .progress-count {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .progress-bar-track {
+    height: 6px;
+    background: rgba(245,230,200,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rust), var(--accent));
+    border-radius: 3px;
+    width: 20%;
+    transition: width 1s ease;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+
+  .progress-label {
+    font-size: 0.68rem;
+    color: rgba(245,230,200,0.35);
+  }
+
+  /* QUIZ PROMPT */
+  .quiz-banner {
+    margin: 0 1.25rem 2rem;
+    background: linear-gradient(135deg, rgba(27,94,122,0.25), rgba(27,94,122,0.08));
+    border: 1px solid rgba(27,94,122,0.4);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .quiz-banner:hover { border-color: rgba(27,94,122,0.7); transform: translateY(-2px); }
+
+  .quiz-icon {
+    width: 48px; height: 48px;
+    background: rgba(27,94,122,0.3);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .quiz-text h3 { font-size: 0.95rem; color: var(--cream); margin-bottom: 0.2rem; }
+  .quiz-text p { font-size: 0.78rem; color: rgba(245,230,200,0.5); }
+
+  .quiz-arrow { margin-right: auto; font-size: 1.2rem; color: rgba(245,230,200,0.3); }
+
+  /* QUIZ MODAL */
+  .quiz-modal {
+    background: linear-gradient(145deg, #0A1520, #050D15);
+    border: 1px solid rgba(27,94,122,0.4);
+  }
+
+  .quiz-question {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 2rem;
+    color: var(--accent);
+    text-align: center;
+    direction: rtl;
+    margin: 1rem 0 0.3rem;
+    font-weight: 700;
+  }
+
+  .quiz-roman {
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(245,230,200,0.4);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,230,200,0.35);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-option {
+    padding: 0.85rem;
+    background: rgba(245,230,200,0.04);
+    border: 1px solid rgba(245,230,200,0.12);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    transition: all 0.2s;
+  }
+
+  .quiz-option:hover { border-color: rgba(245,230,200,0.35); background: rgba(245,230,200,0.07); }
+  .quiz-option.correct { background: rgba(50,180,100,0.2); border-color: #32b464; color: #5dda8a; }
+  .quiz-option.wrong { background: rgba(184,74,46,0.2); border-color: var(--rust); color: #e07060; }
+
+  .quiz-progress {
+    display: flex;
+    gap: 0.3rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(245,230,200,0.15);
+    transition: background 0.3s;
+  }
+
+  .quiz-dot.done { background: var(--gold); }
+  .quiz-dot.current { background: var(--nile); }
+
+  /* Loading indicator */
+  .thinking {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 1.5rem;
+    color: rgba(245,230,200,0.5);
+    font-size: 0.85rem;
+  }
+
+  .dot-loader {
+    display: flex; gap: 4px;
+  }
+
+  .dot-loader span {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+
+  .dot-loader span:nth-child(2) { animation-delay: 0.2s; }
+  .dot-loader span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+    40% { transform: scale(1.2); opacity: 1; }
+  }
+
+  /* Fade in animation for cards */
+  .card {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.30s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.40s; }
+
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.65rem;
+    color: var(--nile);
+    border: 1px solid rgba(27,94,122,0.4);
+    border-radius: 50px;
+    padding: 0.2rem 0.5rem;
+    background: rgba(27,94,122,0.1);
+    vertical-align: middle;
+    margin-right: 0.4rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🕌</div>
+      <div>
+        <div class="logo-text">مصري</div>
+        <div class="logo-sub">Egyptian Dialect</div>
+      </div>
+    </div>
+    <div style="text-align:center; font-size:0.75rem; color:rgba(245,230,200,0.35); line-height:1.4;">
+      تعلّم اللهجة<br>المصرية
+    </div>
+  </header>
+
+  <!-- LANGUAGE BAR -->
+  <div class="lang-bar" id="langBar">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en', this)"><span class="flag">🇺🇸</span> English</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es', this)"><span class="flag">🇪🇸</span> Español</button>
+    <button class="lang-btn" data-lang="ko" onclick="setLang('ko', this)"><span class="flag">🇰🇷</span> 한국어</button>
+    <button class="lang-btn" data-lang="ja" onclick="setLang('ja', this)"><span class="flag">🇯🇵</span> 日本語</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh', this)"><span class="flag">🇨🇳</span> 中文</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">🤖 AI-Powered Learning</div>
+    <h1>تعلّم <span>اللهجة المصرية</span></h1>
+    <p class="hero-sub" id="heroSub">Learn Egyptian Arabic the way locals speak it</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-title" id="progressTitle">Daily Progress</span>
+      <span class="progress-count" id="progressCount">3 / 15 words</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill" style="width:20%"></div>
+    </div>
+    <div class="progress-labels">
+      <span class="progress-label" id="prog1">Beginner</span>
+      <span class="progress-label" id="prog2">Intermediate</span>
+      <span class="progress-label" id="prog3">Fluent</span>
+    </div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="tabs" id="tabsRow">
+    <button class="tab active" onclick="setCategory('greetings', this)" id="t-greetings">التحيات</button>
+    <button class="tab" onclick="setCategory('daily', this)" id="t-daily">يومي</button>
+    <button class="tab" onclick="setCategory('food', this)" id="t-food">الأكل</button>
+    <button class="tab" onclick="setCategory('emotions', this)" id="t-emotions">المشاعر</button>
+    <button class="tab" onclick="setCategory('slang', this)" id="t-slang">عامية</button>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards-section">
+    <div class="section-label" id="sectionLabel">GREETINGS • التحيات</div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+
+  <!-- QUIZ BANNER -->
+  <div class="quiz-banner" onclick="startQuiz()">
+    <div class="quiz-icon">🧠</div>
+    <div class="quiz-text">
+      <h3 id="quizBannerTitle">Test Your Knowledge</h3>
+      <p id="quizBannerSub">Quick AI-generated quiz on what you've learned</p>
+    </div>
+    <div class="quiz-arrow">←</div>
+  </div>
+
+</div>
+
+<!-- CARD MODAL -->
+<div class="modal-overlay" id="cardModal" onclick="closeModal('cardModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('cardModal')">✕</button>
+    <div class="modal-emoji" id="mEmoji"></div>
+    <div class="modal-arabic" id="mArabic"></div>
+    <div class="modal-roman" id="mRoman"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-translation" id="mTranslation"></div>
+    <div class="modal-example-label" id="mExLabel">EXAMPLE • مثال</div>
+    <div class="modal-example" id="mExample">
+      <div class="modal-example-ar" id="mExAr"></div>
+      <div class="modal-example-tr" id="mExTr"></div>
+    </div>
+    <button class="modal-play-btn" onclick="speakWord()">
+      🔊 <span id="mPlayLabel">Listen & Repeat</span>
+    </button>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-overlay" id="quizModal" onclick="closeModal('quizModal')">
+  <div class="modal quiz-modal" onclick="event.stopPropagation()" id="quizInner">
+    <button class="modal-close" onclick="closeModal('quizModal')">✕</button>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const VOCAB = {
+  greetings: [
+    { ar: "أهلاً", roman: "ahlan", emoji: "👋", examples: { ar: "أهلاً، إزيك؟", roman: "Ahlan, izzayak?" } },
+    { ar: "إزيك", roman: "izzayak", emoji: "😊", examples: { ar: "إزيك يا صاحبي؟", roman: "Izzayak ya sahbi?" } },
+    { ar: "صباح الخير", roman: "sabah el-kheir", emoji: "🌅", examples: { ar: "صباح الخير يا أمة!", roman: "Sabah el-kheir ya omma!" } },
+    { ar: "مساء النور", roman: "masa' el-nour", emoji: "🌙", examples: { ar: "مساء النور يا جدتي", roman: "Masa' el-nour ya geddi" } },
+    { ar: "تشرفنا", roman: "tasharrafna", emoji: "🤝", examples: { ar: "تشرفنا بلقاك", roman: "Tasharrafna be lqak" } },
+    { ar: "ماشي", roman: "mashi", emoji: "✅", examples: { ar: "ماشي، كويس", roman: "Mashi, kwayyes" } },
+    { ar: "يلا", roman: "yalla", emoji: "🏃", examples: { ar: "يلا بينا!", roman: "Yalla bena!" } },
+    { ar: "سلامات", roman: "salamat", emoji: "🕊️", examples: { ar: "سلامات، أشوفك بكره", roman: "Salamat, ashoufak bokra" } },
+  ],
+  daily: [
+    { ar: "عايز / عايزة", roman: "3ayez / 3ayza", emoji: "🙋", examples: { ar: "عايز إيه؟", roman: "3ayez eh?" } },
+    { ar: "بكره", roman: "bokra", emoji: "📅", examples: { ar: "هروح بكره", roman: "harouh bokra" } },
+    { ar: "دلوقتي", roman: "delwa'ti", emoji: "⏰", examples: { ar: "روح دلوقتي", roman: "rouh delwa'ti" } },
+    { ar: "أوي", roman: "awi", emoji: "💪", examples: { ar: "كويس أوي", roman: "kwayyes awi" } },
+    { ar: "خلاص", roman: "khallas", emoji: "🏁", examples: { ar: "خلاص، عادي", roman: "khallas, 3adi" } },
+    { ar: "برضو", roman: "bardu", emoji: "↩️", examples: { ar: "أنا برضو جاي", roman: "ana bardu gayi" } },
+    { ar: "قوي", roman: "awi/'awi", emoji: "🔥", examples: { ar: "حلو قوي!", roman: "helw awi!" } },
+    { ar: "ولا إيه", roman: "walla eh", emoji: "🤷", examples: { ar: "ولا إيه رأيك؟", roman: "walla eh ra'yak?" } },
+  ],
+  food: [
+    { ar: "أكل", roman: "akl", emoji: "🍽️", examples: { ar: "في أكل هنا؟", roman: "fi akl hena?" } },
+    { ar: "كشري", roman: "koshari", emoji: "🍲", examples: { ar: "عايز طبق كشري", roman: "3ayez taba' koshari" } },
+    { ar: "فول", roman: "fool", emoji: "🫘", examples: { ar: "فول بالزيت لو سمحت", roman: "fool belzet law samah't" } },
+    { ar: "تعمية", roman: "ta3meya", emoji: "🧆", examples: { ar: "اتنين تعمية من فضلك", roman: "itneen ta3meya men fadlak" } },
+    { ar: "لذيذ", roman: "lazeez", emoji: "😋", examples: { ar: "الأكل لذيذ أوي!", roman: "el akl lazeez awi!" } },
+    { ar: "عصير", roman: "3aseer", emoji: "🥤", examples: { ar: "عصير ليمون؟", roman: "3aseer lemon?" } },
+    { ar: "شاي", roman: "shai", emoji: "🍵", examples: { ar: "شاي بلبن من فضلك", roman: "shai be laban men fadlak" } },
+    { ar: "كمان", roman: "kaman", emoji: "➕", examples: { ar: "كمان واحدة من فضلك", roman: "kaman wahda men fadlak" } },
+  ],
+  emotions: [
+    { ar: "مبسوط", roman: "mabsout", emoji: "😄", examples: { ar: "أنا مبسوط أوي", roman: "ana mabsout awi" } },
+    { ar: "زعلان", roman: "za3lan", emoji: "😢", examples: { ar: "إيه اللي زعلك؟", roman: "eh elli za3lak?" } },
+    { ar: "خايف", roman: "khayef", emoji: "😨", examples: { ar: "ليه خايف؟", roman: "leh khayef?" } },
+    { ar: "تعبان", roman: "ta3ban", emoji: "😩", examples: { ar: "أنا تعبان شوية", roman: "ana ta3ban shwayya" } },
+    { ar: "ضحكة", roman: "dahka", emoji: "😂", examples: { ar: "ضحكة حلوة", roman: "dahka helwa" } },
+    { ar: "حبيبي", roman: "habibi", emoji: "❤️", examples: { ar: "حبيبي إزيك؟", roman: "habibi izzayak?" } },
+    { ar: "جميل", roman: "gameel", emoji: "✨", examples: { ar: "إنتي جميلة", roman: "inti gameela" } },
+    { ar: "كيف", roman: "keif", emoji: "😎", examples: { ar: "راجل كيف", roman: "ragel keif" } },
+  ],
+  slang: [
+    { ar: "يابني", roman: "ya ibni", emoji: "👦", examples: { ar: "يابني إيه ده!", roman: "ya ibni eh da!" } },
+    { ar: "صح النوم", roman: "sah el-nom", emoji: "☕", examples: { ar: "صح النوم يا بشمهندس", roman: "sah el-nom ya bashmohandes" } },
+    { ar: "عمل إيه", roman: "3amel eh", emoji: "💬", examples: { ar: "عمل إيه يا عم؟", roman: "3amel eh ya 3am?" } },
+    { ar: "مش معقول", roman: "mesh ma3'oul", emoji: "😱", examples: { ar: "مش معقول ده!", roman: "mesh ma3'oul da!" } },
+    { ar: "بالراحة", roman: "bel-raha", emoji: "🐢", examples: { ar: "بالراحة عليكو", roman: "bel-raha 3aleko" } },
+    { ar: "زي الفل", roman: "zay el-full", emoji: "🌸", examples: { ar: "أنا زي الفل", roman: "ana zay el-full" } },
+    { ar: "تمام", roman: "tamam", emoji: "👌", examples: { ar: "كل حاجة تمام", roman: "kol haga tamam" } },
+    { ar: "معلش", roman: "ma3lesh", emoji: "🙏", examples: { ar: "معلش، مش قاصد", roman: "ma3lesh, mesh asid" } },
+  ]
+};
+
+const UI_TEXT = {
+  en: {
+    heroSub: "Learn Egyptian Arabic the way locals speak it",
+    progressTitle: "Daily Progress",
+    prog1: "Beginner", prog2: "Intermediate", prog3: "Fluent",
+    mExLabel: "EXAMPLE • مثال",
+    mPlayLabel: "Listen & Repeat",
+    quizBannerTitle: "Test Your Knowledge",
+    quizBannerSub: "Quick AI-generated quiz on what you've learned",
+    tabs: { greetings: "Greetings", daily: "Daily Life", food: "Food", emotions: "Emotions", slang: "Slang" },
+    sectionLabels: { greetings: "GREETINGS • التحيات", daily: "DAILY LIFE • الحياة اليومية", food: "FOOD • الأكل", emotions: "EMOTIONS • المشاعر", slang: "SLANG • عامية" },
+    quizTitle: "Quick Quiz",
+    quizInstruction: "What does this mean?",
+    correct: "✅ Correct!", wrong: "❌ Try again",
+    nextBtn: "Next →",
+    doneTitle: "🎉 Quiz Complete!",
+    doneMsg: "Great job! Keep practicing.",
+  },
+  es: {
+    heroSub: "Aprende el árabe egipcio como lo hablan los locales",
+    progressTitle: "Progreso diario",
+    prog1: "Principiante", prog2: "Intermedio", prog3: "Fluido",
+    mExLabel: "EJEMPLO • مثال",
+    mPlayLabel: "Escuchar y repetir",
+    quizBannerTitle: "Pon a prueba tu conocimiento",
+    quizBannerSub: "Quiz rápido generado por IA",
+    tabs: { greetings: "Saludos", daily: "Vida diaria", food: "Comida", emotions: "Emociones", slang: "Argot" },
+    sectionLabels: { greetings: "SALUDOS • التحيات", daily: "VIDA DIARIA • الحياة اليومية", food: "COMIDA • الأكل", emotions: "EMOCIONES • المشاعر", slang: "ARGOT • عامية" },
+    quizTitle: "Quiz Rápido",
+    quizInstruction: "¿Qué significa esto?",
+    correct: "✅ ¡Correcto!", wrong: "❌ Intenta de nuevo",
+    nextBtn: "Siguiente →",
+    doneTitle: "🎉 ¡Quiz completo!",
+    doneMsg: "¡Buen trabajo! Sigue practicando.",
+  },
+  ko: {
+    heroSub: "현지인처럼 이집트 아랍어를 배워보세요",
+    progressTitle: "오늘의 학습",
+    prog1: "초급", prog2: "중급", prog3: "유창",
+    mExLabel: "예시 • مثال",
+    mPlayLabel: "듣고 따라하기",
+    quizBannerTitle: "실력 테스트",
+    quizBannerSub: "AI가 생성한 퀴즈로 복습하기",
+    tabs: { greetings: "인사말", daily: "일상생활", food: "음식", emotions: "감정", slang: "속어" },
+    sectionLabels: { greetings: "인사말 • التحيات", daily: "일상 • الحياة اليومية", food: "음식 • الأكل", emotions: "감정 • المشاعر", slang: "속어 • عامية" },
+    quizTitle: "퀴즈",
+    quizInstruction: "무슨 뜻인가요?",
+    correct: "✅ 정답!", wrong: "❌ 다시 시도",
+    nextBtn: "다음 →",
+    doneTitle: "🎉 퀴즈 완료!",
+    doneMsg: "잘 했어요! 계속 연습하세요.",
+  },
+  ja: {
+    heroSub: "ローカルのように話すエジプトアラビア語を学ぼう",
+    progressTitle: "今日の進捗",
+    prog1: "初級", prog2: "中級", prog3: "流暢",
+    mExLabel: "例文 • مثال",
+    mPlayLabel: "聴いて繰り返す",
+    quizBannerTitle: "実力チェック",
+    quizBannerSub: "AIが作成したクイズで復習",
+    tabs: { greetings: "あいさつ", daily: "日常", food: "食べ物", emotions: "感情", slang: "スラング" },
+    sectionLabels: { greetings: "あいさつ • التحيات", daily: "日常 • الحياة اليومية", food: "食べ物 • الأكل", emotions: "感情 • المشاعر", slang: "スラング • عامية" },
+    quizTitle: "クイズ",
+    quizInstruction: "これは何という意味ですか？",
+    correct: "✅ 正解！", wrong: "❌ もう一度",
+    nextBtn: "次へ →",
+    doneTitle: "🎉 クイズ完了！",
+    doneMsg: "よくできました！練習を続けましょう。",
+  },
+  zh: {
+    heroSub: "像当地人一样学习埃及阿拉伯语",
+    progressTitle: "今日进度",
+    prog1: "初级", prog2: "中级", prog3: "流利",
+    mExLabel: "例句 • مثال",
+    mPlayLabel: "听和复述",
+    quizBannerTitle: "测试你的知识",
+    quizBannerSub: "AI生成的快速测验",
+    tabs: { greetings: "问候语", daily: "日常用语", food: "食物", emotions: "情感", slang: "俚语" },
+    sectionLabels: { greetings: "问候语 • التحيات", daily: "日常 • الحياة اليومية", food: "食物 • الأكل", emotions: "情感 • المشاعر", slang: "俚语 • عامية" },
+    quizTitle: "小测验",
+    quizInstruction: "这是什么意思？",
+    correct: "✅ 正确！", wrong: "❌ 再试一次",
+    nextBtn: "下一题 →",
+    doneTitle: "🎉 测验完成！",
+    doneMsg: "做得好！继续练习。",
+  }
+};
+
+// AI translations (pre-computed for all words)
+const TRANSLATIONS = {
+  en: {
+    "أهلاً": "Hello / Welcome", "إزيك": "How are you?", "صباح الخير": "Good morning",
+    "مساء النور": "Good evening", "تشرفنا": "Nice to meet you", "ماشي": "Okay / Sure",
+    "يلا": "Let's go / Come on", "سلامات": "Goodbye / Bless you",
+    "عايز / عايزة": "I want / I need", "بكره": "Tomorrow", "دلوقتي": "Right now",
+    "أوي": "Very / A lot", "خلاص": "That's it / Done", "برضو": "Also / Too",
+    "قوي": "Strong / Great", "ولا إيه": "Or what? / Right?",
+    "أكل": "Food", "كشري": "Koshary (Egyptian dish)", "فول": "Fava beans",
+    "تعمية": "Falafel", "لذيذ": "Delicious", "عصير": "Juice", "شاي": "Tea", "كمان": "Also / More",
+    "مبسوط": "Happy / Content", "زعلان": "Upset / Sad", "خايف": "Scared / Afraid",
+    "تعبان": "Tired / Unwell", "ضحكة": "Laugh / Smile", "حبيبي": "My love / Darling",
+    "جميل": "Beautiful / Nice", "كيف": "Chill / Cool",
+    "يابني": "Oh my son! (surprise)", "صح النوم": "Morning greeting (after sleep)",
+    "عمل إيه": "What's up? / How's it going?", "مش معقول": "Unbelievable!",
+    "بالراحة": "Take it easy / Relax", "زي الفل": "Perfect / Excellent",
+    "تمام": "Fine / All good", "معلش": "Never mind / Sorry"
+  },
+  es: {
+    "أهلاً": "Hola / Bienvenido", "إزيك": "¿Cómo estás?", "صباح الخير": "Buenos días",
+    "مساء النور": "Buenas noches", "تشرفنا": "Encantado de conocerte", "ماشي": "Está bien / De acuerdo",
+    "يلا": "¡Vamos! / Venga", "سلامات": "Adiós / Que te vaya bien",
+    "عايز / عايزة": "Quiero / Necesito", "بكره": "Mañana", "دلوقتي": "Ahora mismo",
+    "أوي": "Muy / Mucho", "خلاص": "¡Ya está! / Listo", "برضو": "También / Igualmente",
+    "قوي": "Fuerte / Genial", "ولا إيه": "¿O qué? / ¿Verdad?",
+    "أكل": "Comida", "كشري": "Koshary (plato egipcio)", "فول": "Habas",
+    "تعمية": "Falafel", "لذيذ": "Delicioso", "عصير": "Zumo / Jugo", "شاي": "Té", "كمان": "También / Más",
+    "مبسوط": "Feliz / Contento", "زعلان": "Triste / Molesto", "خايف": "Asustado",
+    "تعبان": "Cansado / Enfermo", "ضحكة": "Risa / Sonrisa", "حبيبي": "Mi amor / Cariño",
+    "جميل": "Hermoso / Bonito", "كيف": "Tranquilo / Guay",
+    "يابني": "¡Hijo mío! (sorpresa)", "صح النوم": "Buenos días (saludo matutino)",
+    "عمل إيه": "¿Qué tal? / ¿Qué hay?", "مش معقول": "¡Increíble!",
+    "بالراحة": "Tranquilo / Con calma", "زي الفل": "Perfecto / Excelente",
+    "تمام": "Bien / Todo bien", "معلش": "No pasa nada / Perdón"
+  },
+  ko: {
+    "أهلاً": "안녕하세요 / 어서오세요", "إزيك": "어떻게 지내요?", "صباح الخير": "좋은 아침이에요",
+    "مساء النور": "좋은 저녁이에요", "تشرفنا": "만나서 반가워요", "ماشي": "알겠어요 / 좋아요",
+    "يلا": "가자! / 어서!", "سلامات": "안녕히 가세요",
+    "عايز / عايزة": "원해요 / 필요해요", "بكره": "내일", "دلوقتي": "지금 당장",
+    "أوي": "매우 / 많이", "خلاص": "됐어요! / 끝!", "برضو": "또한 / 역시",
+    "قوي": "강한 / 대단해", "ولا إيه": "아니면 뭐? / 그렇죠?",
+    "أكل": "음식", "كشري": "코샤리 (이집트 요리)", "فول": "팥 / 파바빈",
+    "تعمية": "팔라펠", "لذيذ": "맛있어요", "عصير": "주스", "شاي": "차", "كمان": "또한 / 더",
+    "مبسوط": "행복해요 / 기뻐요", "زعلان": "슬퍼요 / 화났어요", "خايف": "무서워요",
+    "تعبان": "피곤해요 / 아파요", "ضحكة": "웃음 / 미소", "حبيبي": "내 사랑 / 자기야",
+    "جميل": "아름다워요 / 예뻐요", "كيف": "쿨해요 / 여유로워요",
+    "يابني": "아이고! (놀람 표현)", "صح النوم": "잘 잤어요? (아침 인사)",
+    "عمل إيه": "어떻게 지내요? / 별일 없어요?", "مش معقول": "말도 안 돼!",
+    "بالراحة": "천천히 / 편하게", "زي الفل": "완벽해요 / 훌륭해요",
+    "تمام": "좋아요 / 다 괜찮아요", "معلش": "괜찮아요 / 미안해요"
+  },
+  ja: {
+    "أهلاً": "こんにちは / ようこそ", "إزيك": "お元気ですか？", "صباح الخير": "おはようございます",
+    "مساء النور": "こんばんは", "تشرفنا": "はじめまして", "ماشي": "わかりました / OK",
+    "يلا": "行こう！/ さあ！", "سلامات": "さようなら / お気をつけて",
+    "عايز / عايزة": "欲しい / 必要", "بكره": "明日", "دلوقتي": "今すぐ",
+    "أوي": "とても / すごく", "خلاص": "終わり / もういい", "برضو": "〜も / また",
+    "قوي": "強い / すごい", "ولا إيه": "それとも？ / そうでしょ？",
+    "أكل": "食べ物", "كشري": "コシャリ（エジプト料理）", "فول": "そら豆",
+    "تعمية": "ファラフェル", "لذيذ": "美味しい", "عصير": "ジュース", "شاي": "お茶", "كمان": "〜も / もっと",
+    "مبسوط": "嬉しい / 幸せ", "زعلان": "悲しい / 怒っている", "خايف": "怖い",
+    "تعبان": "疲れた / 体調が悪い", "ضحكة": "笑い / 笑顔", "حبيبي": "愛しい人",
+    "جميل": "美しい / 素敵", "كيف": "クール / 余裕",
+    "يابني": "おや！（驚き表現）", "صح النوم": "おはよう（朝のあいさつ）",
+    "عمل إيه": "最近どう？ / 何してる？", "مش معقول": "信じられない！",
+    "بالراحة": "ゆっくり / 気楽に", "زي الفل": "完璧 / 最高",
+    "تمام": "大丈夫 / 全部OK", "معلش": "気にしないで / ごめんね"
+  },
+  zh: {
+    "أهلاً": "你好 / 欢迎", "إزيك": "你好吗？", "صباح الخير": "早上好",
+    "مساء النور": "晚上好", "تشرفنا": "很高兴认识你", "ماشي": "好的 / 没问题",
+    "يلا": "走吧！/ 来吧！", "سلامات": "再见 / 保重",
+    "عايز / عايزة": "想要 / 需要", "بكره": "明天", "دلوقتي": "现在 / 马上",
+    "أوي": "非常 / 很", "خلاص": "好了！/ 完了", "برضو": "也 / 同样",
+    "قوي": "厉害 / 强", "ولا إيه": "还是呢？ / 对吧？",
+    "أكل": "食物", "كشري": "科沙里（埃及菜）", "فول": "蚕豆",
+    "تعمية": "法拉费尔", "لذيذ": "好吃 / 美味", "عصير": "果汁", "شاي": "茶", "كمان": "也 / 更多",
+    "مبسوط": "开心 / 高兴", "زعلان": "难过 / 生气", "خايف": "害怕",
+    "تعبان": "累了 / 不舒服", "ضحكة": "笑声 / 微笑", "حبيبي": "亲爱的 / 宝贝",
+    "جميل": "漂亮 / 美丽", "كيف": "酷 / 淡定",
+    "يابني": "哎呀！（惊讶）", "صح النوم": "早安问候（睡醒后）",
+    "عمل إيه": "最近怎么样？", "مش معقول": "不可思议！",
+    "بالراحة": "慢慢来 / 放轻松", "زي الفل": "完美 / 太棒了",
+    "تمام": "好 / 一切都好", "معلش": "没关系 / 对不起"
+  }
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let currentLang = 'en';
+let currentCategory = 'greetings';
+let currentWord = null;
+let learnedCount = 3;
+let quizWords = [];
+let quizIndex = 0;
+let quizAnswered = false;
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  renderCards();
+  updateUI();
+}
+
+function t(key) {
+  return UI_TEXT[currentLang][key] || UI_TEXT['en'][key];
+}
+
+function translate(arabicWord) {
+  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][arabicWord])
+    || TRANSLATIONS['en'][arabicWord]
+    || arabicWord;
+}
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateUI();
+  renderCards();
+}
+
+function setCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+  document.getElementById('sectionLabel').textContent = t('sectionLabels')[cat];
+}
+
+function updateUI() {
+  document.getElementById('heroSub').textContent = t('heroSub');
+  document.getElementById('progressTitle').textContent = t('progressTitle');
+  document.getElementById('prog1').textContent = t('prog1');
+  document.getElementById('prog2').textContent = t('prog2');
+  document.getElementById('prog3').textContent = t('prog3');
+  document.getElementById('quizBannerTitle').textContent = t('quizBannerTitle');
+  document.getElementById('quizBannerSub').textContent = t('quizBannerSub');
+  document.getElementById('mExLabel').textContent = t('mExLabel');
+  document.getElementById('mPlayLabel').textContent = t('mPlayLabel');
+  document.getElementById('sectionLabel').textContent = t('sectionLabels')[currentCategory];
+  // Update tab labels
+  const tabKeys = ['greetings','daily','food','emotions','slang'];
+  tabKeys.forEach(k => {
+    const el = document.getElementById('t-' + k);
+    if (el) el.textContent = t('tabs')[k];
+  });
+}
+
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  const words = VOCAB[currentCategory];
+  grid.innerHTML = '';
+  words.forEach((w, i) => {
+    const learned = i < learnedCount;
+    const tr = translate(w.ar);
+    grid.innerHTML += `
+      <div class="card" onclick="openCard(${i})" style="animation-delay:${i*0.05}s">
+        <div class="card-play">▶</div>
+        <span class="card-emoji">${w.emoji}</span>
+        <div class="card-arabic">${w.ar}</div>
+        <div class="card-transliteration">${w.roman}</div>
+        <div class="card-translation">${tr}</div>
+        ${learned ? '<div style="position:absolute;bottom:0.6rem;right:0.7rem;font-size:0.65rem;color:var(--gold);opacity:0.7">✓</div>' : ''}
+      </div>`;
+  });
+}
+
+function openCard(i) {
+  const w = VOCAB[currentCategory][i];
+  currentWord = w;
+  document.getElementById('mEmoji').textContent = w.emoji;
+  document.getElementById('mArabic').textContent = w.ar;
+  document.getElementById('mRoman').textContent = w.roman;
+  document.getElementById('mTranslation').textContent = translate(w.ar);
+  document.getElementById('mExAr').textContent = w.examples.ar;
+  document.getElementById('mExTr').textContent = w.examples.roman;
+  document.getElementById('mExLabel').textContent = t('mExLabel');
+  document.getElementById('mPlayLabel').textContent = t('mPlayLabel');
+  openModal('cardModal');
+  // Mark as learned
+  const words = VOCAB[currentCategory];
+  const idx = words.indexOf(w);
+  if (idx >= learnedCount) {
+    learnedCount = idx + 1;
+    const pct = Math.min(100, Math.round((learnedCount / 15) * 100));
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = learnedCount + ' / 15 words';
+  }
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function speakWord() {
+  if (!currentWord) return;
+  const utterance = new SpeechSynthesisUtterance(currentWord.ar);
+  utterance.lang = 'ar-EG';
+  utterance.rate = 0.85;
+  speechSynthesis.speak(utterance);
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function startQuiz() {
+  // Pick 5 random words from current category
+  const words = [...VOCAB[currentCategory]];
+  quizWords = words.sort(() => Math.random() - 0.5).slice(0, 5);
+  quizIndex = 0;
+  quizAnswered = false;
+  openModal('quizModal');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  if (quizIndex >= quizWords.length) {
+    renderQuizDone();
+    return;
+  }
+  const w = quizWords[quizIndex];
+  const correct = translate(w.ar);
+  // Generate 3 wrong answers from other words
+  const allWords = Object.values(VOCAB).flat();
+  const wrongs = allWords
+    .filter(x => x.ar !== w.ar)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3)
+    .map(x => translate(x.ar));
+  const options = [...wrongs, correct].sort(() => Math.random() - 0.5);
+
+  // Dots
+  const dots = quizWords.map((_, di) =>
+    `<div class="quiz-dot ${di < quizIndex ? 'done' : di === quizIndex ? 'current' : ''}"></div>`
+  ).join('');
+
+  document.getElementById('quizContent').innerHTML = `
+    <div style="text-align:center; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(245,230,200,0.4); margin-bottom:0.75rem;">${t('quizTitle')}</div>
+    <div class="quiz-progress">${dots}</div>
+    <div style="font-size:2.5rem; text-align:center; margin:0.5rem 0">${w.emoji}</div>
+    <div class="quiz-question">${w.ar}</div>
+    <div class="quiz-roman">${w.roman}</div>
+    <div class="quiz-label">${t('quizInstruction')}</div>
+    <div class="quiz-options" id="quizOptions">
+      ${options.map(o => `<button class="quiz-option" onclick="checkAnswer(this, '${o.replace(/'/g,"\\'")}', '${correct.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+    </div>
+    <div id="quizFeedback" style="text-align:center; min-height:1.5rem; font-size:0.9rem; color:var(--accent); margin-top:0.3rem;"></div>
+  `;
+}
+
+function checkAnswer(btn, chosen, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(b => {
+    b.style.pointerEvents = 'none';
+    if (b.textContent.trim() === correct) b.classList.add('correct');
+  });
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    document.getElementById('quizFeedback').textContent = t('correct');
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('quizFeedback').textContent = t('wrong');
+  }
+  setTimeout(() => {
+    quizIndex++;
+    quizAnswered = false;
+    renderQuizQuestion();
+  }, 1200);
+}
+
+function renderQuizDone() {
+  document.getElementById('quizContent').innerHTML = `
+    <div style="text-align:center; padding:1.5rem 0;">
+      <div style="font-size:3.5rem; margin-bottom:1rem">${t('doneTitle').split(' ')[0]}</div>
+      <div style="font-size:1.4rem; font-weight:700; color:var(--accent); margin-bottom:0.5rem">${t('doneTitle').split(' ').slice(1).join(' ')}</div>
+      <div style="color:rgba(245,230,200,0.5); font-size:0.9rem; margin-bottom:2rem">${t('doneMsg')}</div>
+      <button onclick="closeModal('quizModal')" style="
+        padding:0.9rem 2rem;
+        background:linear-gradient(135deg,var(--gold),var(--rust));
+        border:none; border-radius:14px;
+        color:var(--deep); font-family:'Cairo',sans-serif;
+        font-size:1rem; font-weight:700; cursor:pointer;
+        box-shadow:0 4px 20px rgba(201,146,42,0.35);">
+        ✓ Done
+      </button>
+    </div>`;
+}
+
+// ============================================================
+// START
+// ============================================================
+init();
+</script>
+</body>
+</html>
